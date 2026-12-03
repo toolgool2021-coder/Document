@@ -1,55 +1,10 @@
 <!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Список присутствующих</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
-</head>
-<body>
-  <div class="page-shell">
-    <header class="topbar">
-      <span class="chip">Toolgool UI</span>
-      <h1>Список присутствующих</h1>
-    </header>
-
-    <main class="app-card">
-      <section class="panel list-panel">
-        <div class="panel-head">
-          <div>
-            <h2>Список</h2>
-            <p id="total-count">Отмечено: 0 из 0</p>
-          </div>
-          <button id="resetButton" class="secondary-btn" type="button">Сбросить</button>
-        </div>
-        <div id="people-list" class="notes-list"></div>
-      </section>
-
-      <section class="panel output-panel">
-        <div class="panel-head">
-          <div>
-            <h2>Готовый текст</h2>
-            <p>Можно скопировать и отправить</p>
-          </div>
-          <button id="copyButton" class="primary-btn" type="button">Копировать</button>
-        </div>
-        <textarea id="result" readonly aria-label="Готовый текст"></textarea>
-        <div id="copy-status" class="copy-status" aria-live="polite"></div>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <a class="profile-link" href="https://Toolgool.site" target="_blank" rel="noopener noreferrer">
-        <img class="profile-avatar" src="https://avatars.githubusercontent.com/u/236378052?v=4" alt="Toolgool2021-coder" />
-        <span class="profile-name">Toolgool2021-coder</span>
-      </a>
-    </footer>
-  </div>
-
-  <script src="data.js"></script>
-  <script src="script.js"></script>
-</body>
-</html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101114"><title>TL Attendance</title><link rel="stylesheet" href="styles.css"></head>
+<body><main class="shell"><header><div><small>TL / DOCUMENT</small><h1>Посещаемость</h1></div><button id="resetButton">Сбросить</button></header>
+<section class="stats" id="stats"></section><progress id="progress" value="0" max="1"></progress>
+<div class="workspace"><section><div class="toolbar"><input id="search" type="search" placeholder="Поиск по имени" aria-label="Поиск"><select id="filter" aria-label="Фильтр"><option value="">Все</option><option value="unmarked">Не отмечены</option><option value="present">Есть</option><option value="late">Опоздали</option><option value="absent">Нет</option></select></div><div id="people-list"></div></section>
+<aside><h2>Отчёт</h2><p id="total-count"></p><textarea id="result" readonly aria-label="Готовый отчёт"></textarea><button id="copyButton" class="primary">Копировать отчёт</button><p id="copy-status" role="status"></p></aside></div>
+<footer><a href="https://toolgool.site">Toolgool</a> · Данные сохраняются на устройстве</footer></main>
+<dialog id="lateDialog"><form method="dialog"><h2>Время прихода</h2><p id="lateName"></p><input id="lateTime" type="time" required><div class="toolbar"><button value="cancel" formnovalidate>Отмена</button><button class="primary" value="save">Сохранить</button></div></form></dialog>
+<dialog id="resetDialog"><form method="dialog"><h2>Сбросить отметки?</h2><p>Все текущие отметки будут очищены.</p><div class="toolbar"><button value="cancel">Отмена</button><button value="reset" class="danger">Сбросить</button></div></form></dialog>
+<script src="data.js"></script><script src="script.js"></script></body></html>
